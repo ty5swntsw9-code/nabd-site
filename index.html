@@ -94,6 +94,7 @@ body.signedout nav{display:none}
 #sync{position:fixed;bottom:84px;inset-inline:16px;text-align:center;direction:rtl;color:var(--gym);font-weight:700;pointer-events:none}
 body.trainee #restBtn,body.trainee #restBtn+p,body.trainee .del,body.trainee #trash{display:none!important}
 #editor{display:flex;flex-direction:column;gap:6px}#editor textarea{line-height:1.9}.restpick{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.restpick input{width:auto;margin-inline-end:4px}
+body.waiting #app,body.waiting nav,body.waiting #bar{display:none!important}#wait{min-height:100vh;display:grid;place-items:center;padding:24px;text-align:center}#wait .card{max-width:340px;display:flex;flex-direction:column;gap:12px}#wRetry{background:var(--main);border-color:var(--main);color:var(--on);font-weight:800}#sync{z-index:30}
 </style>
 </head>
 <body dir="ltr">
@@ -391,7 +392,7 @@ box.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>{gone=gone.filter(g
 function session(label){trash();const p=planOf(sel),off=p===null;
 $('restBtn').textContent=off?`✓ ${names[sel]} يوم راحة (اضغط للإلغاء)`:`اجعل ${names[sel]} يوم راحة`;$('restBtn').setAttribute('aria-pressed',off);
 if(off){$('session').innerHTML='<div class="card rest-msg">'+badge('sleep','sleep')+'<p>اليوم ارتاح من التمرين</p></div>';return}
-if(program!==undefined&&!plan[p]?.length){$('session').innerHTML='<div class="card rest-msg">برنامجك قيد التجهيز من المدرب</div>';return}
+if(program!==undefined&&!plan[p]?.length){$('session').innerHTML='<div class="card rest-msg">جاري تجهيز جدولك التدريبي من قبل المدرب</div>';return}
 if(p>=plan.length){$('session').innerHTML='<div class="card rest-msg">ما في تمرين لهذا اليوم</div>';return}
 $('session').innerHTML=`<h2>${label} · اليوم ${p+1}</h2>`+plan[p].map((e,x)=>{if(isGone(p,x))return '';const rows=setsOf(p,x);return `<div class="card exc" data-x="${x}"><div class="head">${badge('train','gym')}<div><h2>${e.n}</h2><span class="tag" style="--c:var(--gym)">${e.t}</span></div></div>${lastText(e.n)}<div class="set hd"><span>الجولة</span><span>الكيلو</span><span>الطقات</span></div>${rows.map((r,j)=>`<div class="set"><b>${j+1}</b>${['kg','reps'].map(f=>`<input type="text" data-num inputmode="decimal" autocomplete="off" min="0" step="${f==='kg'?0.5:1}" inputmode="decimal" data-j="${j}" data-f="${f}" value="${r[f]}" aria-label="${e.n}، جولة ${j+1}، ${f==='kg'?'الكيلو':'الطقات'}">`).join('')}</div>`).join('')}<div class="ctl"><button type="button" data-n="1" aria-label="زيادة جولة">+</button><span class="mute">عدد الجولات: <b>${rows.length}</b></span><button type="button" data-n="-1" aria-label="إنقاص جولة">−</button></div><button type="button" class="del">مسح التمرين</button></div>`}).join('');
 const put=(x,rows)=>{rows[0].n=plan[p][x].n;(logs[key()]||={})[p+'-'+x]=rows;save('sets',logs)};
@@ -456,7 +457,7 @@ const t=document.createElement('textarea');t.value=url;t.readOnly=true;t.style.c
 let ok=false;try{ok=document.execCommand('copy')}catch{}t.remove();
 if(ok)return done();
 try{navigator.clipboard.writeText(url).then(done,manual)}catch{manual()}};
-if(program!==undefined){all('[data-t],#gSteps,#gSleep').forEach(i=>i.readOnly=true);if(!program)$('home').insertAdjacentHTML('afterbegin','<div class="card">⏳ برنامجك قيد التجهيز من المدرب. تقدر تسجل وزنك وخطواتك ونومك من المتابعة.</div>')}
+if(program!==undefined){all('[data-t],#gSteps,#gSleep').forEach(i=>i.readOnly=true);if(!program&&!viewing){document.body.classList.add('waiting');document.body.insertAdjacentHTML('beforeend','<div id="wait" dir="rtl"><div class="card"><p style="font-size:2.5rem">⏳</p><h2>جاري تجهيز جدولك التدريبي من قبل المدرب</h2><button type="button" id="wRetry">تحديث</button><button type="button" id="wOut">تسجيل الخروج</button></div></div>');$('wRetry').onclick=()=>location.reload();$('wOut').onclick=()=>[...document.querySelectorAll('#settings button')].find(b=>b.textContent==='تسجيل الخروج').click()}}
 draw();show('home');
 }
 boot();
