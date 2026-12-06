@@ -449,8 +449,13 @@ $('photo').onchange=$('photo2').onchange=e=>{const f=e.target.files[0];if(!f)ret
 function theme(v){v?document.documentElement.dataset.theme=v:delete document.documentElement.dataset.theme}
 $('theme').value=load('theme','');theme($('theme').value);$('theme').onchange=e=>{theme(e.target.value);save('theme',e.target.value)};
 let armed=false;$('wipe').onclick=e=>{if(!armed){armed=true;e.target.textContent='اضغط مرة ثانية للتأكيد';return}armed=false;const old={daily:data,supps:taken,sets:logs,eaten};if(Object.values(old).some(o=>Object.keys(o).length)){backup=old;save('backup',old)}$('restoreMsg').textContent='';data={};save('daily',data);taken={};save('supps',taken);logs={};save('sets',logs);eaten={};save('eaten',eaten);draw();e.target.textContent='مسح كل السجلات اليومية'};
-$('share').onclick=()=>{const url=location.origin+'/',manual=()=>{$('shareMsg').textContent='ما قدرت أنسخه، اضغط مطولاً على الرابط وانسخه';$('shareUrl').textContent=url};
-try{navigator.clipboard.writeText(url).then(()=>{$('shareMsg').textContent='✓ انتسخ الرابط، الصقه بالواتساب وأرسله';$('shareUrl').textContent=url},manual)}catch{manual()}};
+$('share').onclick=()=>{const url=location.origin+'/',btn=$('share');
+const done=()=>{btn.textContent='✓ انتسخ الرابط';$('shareMsg').textContent='الصقه بالواتساب وأرسله';$('shareUrl').textContent=url;setTimeout(()=>btn.textContent='🔗 نشر الرابط',2500)};
+const manual=()=>{$('shareMsg').textContent='ما قدرت أنسخه، اضغط مطولاً على الرابط وانسخه';$('shareUrl').textContent=url};
+const t=document.createElement('textarea');t.value=url;t.readOnly=true;t.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';document.body.append(t);t.focus();t.select();t.setSelectionRange(0,url.length);
+let ok=false;try{ok=document.execCommand('copy')}catch{}t.remove();
+if(ok)return done();
+try{navigator.clipboard.writeText(url).then(done,manual)}catch{manual()}};
 if(program!==undefined){all('[data-t],#gSteps,#gSleep').forEach(i=>i.readOnly=true);if(!program)$('home').insertAdjacentHTML('afterbegin','<div class="card">⏳ برنامجك قيد التجهيز من المدرب. تقدر تسجل وزنك وخطواتك ونومك من المتابعة.</div>')}
 draw();show('home');
 }
