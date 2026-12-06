@@ -294,6 +294,8 @@ el('authForm').onsubmit=e=>{e.preventDefault();auth(false)};
 el('signup').onclick=()=>auth(true);
 </script>
 
+<div id="splash" dir="rtl" aria-hidden="true"><div><div class="sp-ic">💪</div><p>حياكم الله في</p><h1 dir="ltr">team sadeq boushehre</h1></div></div>
+<style>#splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;text-align:center;padding:24px;background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;pointer-events:none;transition:opacity .5s}#splash.out{opacity:0}#splash .sp-ic{font-size:3.5rem;animation:sp 1.2s ease-in-out infinite alternate}#splash p{margin:10px 0 4px;font-size:1.2rem;color:#dbe4ff}#splash h1{font-size:1.9rem;font-weight:800;letter-spacing:.3px}@keyframes sp{to{transform:scale(1.15)}}</style>
 <script>
 function startApp(){
 const $=id=>document.getElementById(id),all=q=>document.querySelectorAll(q);
@@ -460,7 +462,7 @@ try{navigator.clipboard.writeText(url).then(done,manual)}catch{manual()}};
 if(program!==undefined){all('[data-t],#gSteps,#gSleep').forEach(i=>i.readOnly=true);if(!program&&!viewing){document.body.classList.add('waiting');document.body.insertAdjacentHTML('beforeend','<div id="wait" dir="rtl"><div class="card"><p style="font-size:2.5rem">⏳</p><h2>جاري تجهيز جدولك التدريبي من قبل المدرب</h2><button type="button" id="wRetry">تحديث</button><button type="button" id="wOut">تسجيل الخروج</button></div></div>');$('wRetry').onclick=()=>location.reload();$('wOut').onclick=()=>[...document.querySelectorAll('#settings button')].find(b=>b.textContent==='تسجيل الخروج').click()}}
 draw();show('home');
 }
-boot();
+const t0=Date.now();Promise.resolve().then(boot).catch(()=>{}).finally(()=>setTimeout(()=>{const sp=document.getElementById('splash');sp.classList.add('out');setTimeout(()=>sp.remove(),600)},Math.max(0,1800-(Date.now()-t0))));
 </script>
 
 </body>
