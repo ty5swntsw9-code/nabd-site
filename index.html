@@ -336,11 +336,21 @@ return best}
 const setsOf=(p,x)=>{const saved=logs[key()]?.[p+'-'+x];if(saved&&(!saved[0]?.n||saved[0].n===plan[p][x].n))return saved;const l=lastOf(plan[p][x].n),filled=l?l.rows.filter(r=>r.kg!==''):[];
 return Array.from({length:plan[p][x].s},(_,j)=>({kg:l?(l.rows[j]?.kg||filled.at(-1).kg):'',reps:''}))};
 const workout=()=>{const p=planOf(sel);if(p===null)return{p,n:0,all:0};let n=0,all=0;plan[p].forEach((_,x)=>!isGone(p,x)&&setsOf(p,x).forEach(r=>{all++;if(r.reps!=='')n++}));return{p,n,all}};
-const metrics=[['weight','الوزن اليومي','كجم',0.1,true],['steps','الخطوات اليومية','خطوة',1,true],['sleep','ساعات النوم','ساعة',0.5,true],['waist','محيط الخصر','سم',0.5,false]];
+const metrics=[['weight','الوزن اليومي','كجم',0.1,true],['steps','الخطوات اليومية','خطوة',1,true],['sleep','ساعات النوم','ساعة',0.5,true],['waist','محيط الخصر (كل سبت)','سم',0.5,false]];
 
 all('[data-cal]').forEach(c=>c.innerHTML=`<div class="wkbar"><button type="button" data-step="-1" aria-label="الأسبوع السابق">→</button><b class="wkname"></b><button type="button" data-step="1" aria-label="الأسبوع التالي">←</button></div><div class="days">${names.map((n,i)=>`<button type="button" data-day="${i}"></button>`).join('')}</div>`);
-$('metrics').innerHTML=metrics.map(([k,t,u,step,has])=>`<div class="card"><div class="head">${badge(k,k)}<label for="m-${k}"><b>${t}</b> <span class="mute">(${u})</span></label></div>${k!=='waist'?`<div class="stepper"><button type="button" data-bump="${k}" data-by="${k==='steps'?100:k==='sleep'?0.5:0.1}" aria-label="زيادة ${t}">+</button>`:''}<input id="m-${k}" data-m="${k}" type="text" data-num inputmode="decimal" autocomplete="off" inputmode="decimal" min="0" step="${k==='weight'?'any':step}" placeholder="اكتب القراءة">${k!=='waist'?`<button type="button" data-bump="${k}" data-by="${k==='steps'?-100:k==='sleep'?-0.5:-0.1}" aria-label="إنقاص ${t}">−</button></div>`:''}${has?`<div id="c-${k}"></div>`:''}</div>`).join('');
+$('metrics').innerHTML=metrics.map(([k,t,u,step,has])=>`<div class="card"><div class="head">${badge(k,k)}<label for="m-${k}"><b>${t}</b> <span class="mute">(${u})</span></label></div>${k!=='waist'?`<div class="stepper"><button type="button" data-bump="${k}" data-by="${k==='steps'?100:k==='sleep'?0.5:0.1}" aria-label="زيادة ${t}">+</button>`:''}<input id="m-${k}" data-m="${k}" type="text" data-num inputmode="decimal" autocomplete="off" inputmode="decimal" min="0" step="${k==='weight'?'any':step}" placeholder="اكتب القراءة">${k!=='waist'?`<button type="button" data-bump="${k}" data-by="${k==='steps'?-100:k==='sleep'?-0.5:-0.1}" aria-label="إنقاص ${t}">−</button></div>`:''}${has||k==='waist'?`<div id="c-${k}"></div>`:''}</div>`).join('');
 
+function wchart(){const v=Array.from({length:12},(_,w)=>data[keyOf(at(w*7))]?.waist),have=v.filter(x=>x!=null),color='var(--waist)';
+const lo=have.length?Math.min(...have):0,hi=have.length?Math.max(...have):1,pad=(hi-lo)*.15||1;
+const X=i=>30+i*(570/11),Y=x=>140-(x-(lo-pad))/(hi-lo+2*pad)*100;
+const pts=v.map((x,i)=>x==null?null:[X(i),Y(x),x,i]).filter(Boolean);
+let g=[40,90,140].map(y=>`<line x1="0" x2="630" y1="${y}" y2="${y}" stroke="var(--line)"/>`).join('');
+if(pts.length>1)g+=`<polyline points="${pts.map(p=>p[0]+','+p[1]).join(' ')}" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+g+=pts.map(([x,y,n,i])=>`<circle cx="${x}" cy="${y}" r="${i===week?11:7}" fill="${color}"/><text x="${x}" y="${y-18}" text-anchor="middle">${n}</text>`).join('');
+g+=v.map((_,i)=>`<text x="${X(i)}" y="178" text-anchor="middle" ${i===week?'font-weight="800"':''}>${i+1}</text>`).join('');
+if(!pts.length)g+='<text x="315" y="80" text-anchor="middle">سجل قياس السبت وبيظهر هنا</text>';
+$('c-waist').innerHTML=`<p class="mute">القياس كل سبت · الأرقام تحت = رقم الأسبوع</p><svg class="chart" viewBox="0 0 630 186" role="img" aria-label="محيط الخصر" direction="ltr">${g}</svg>`}
 function chart(k,title){const v=dates().map(d=>data[keyOf(d)]?.[k]),have=v.filter(x=>x!=null),color=`var(--${k})`;
 const lo=have.length?Math.min(...have):0,hi=have.length?Math.max(...have):1,pad=(hi-lo)*.15||1;
 const X=i=>585-i*90,Y=x=>140-(x-(lo-pad))/(hi-lo+2*pad)*100;
@@ -374,11 +384,11 @@ $('todayText').textContent=total===100?'كفو! خلصت الأهداف كلها
 $('goals').innerHTML=items.map(([ic,c,t,p,d,v])=>`<button class="card item" data-go="${v}" style="--c:var(--${c})">${badge(ic,c)}<span class="t"><b>${t}</b><span class="mute">${d}</span><span class="track"><i style="width:${p}%"></i></span></span><strong>${ic==='train'&&w.p===null?'راحة':p+'%'}</strong></button>`).join('');
 all('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
 $('avgs').innerHTML=[['weight','الوزن','كجم',100],['steps','الخطوات','خطوة',100],['sleep','النوم','ساعة',100]].map(([k,t,u,m])=>{const v=ds.map(d=>data[keyOf(d)]?.[k]).filter(x=>x!=null);const a=v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length*m)/m:'—';return `<div class="card">${badge(k,k)}<span class="mute">${t}</span><strong>${a}</strong><span class="mute">${u}</span></div>`}).join('');
-$('m-waist').closest('.card').hidden=sel!==0;$('waistNote').hidden=sel===0;
+[$('m-waist'),$('m-waist').nextElementSibling].forEach(e=>e&&(e.hidden=sel!==0));$('waistNote').hidden=sel===0;
 const avgW=back=>{const v=ds.map(d=>data[keyOf(new Date(d.getFullYear(),d.getMonth(),d.getDate()-back))]?.weight).filter(x=>x!=null);return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length*100)/100:null};
 const cur=avgW(0),prev=avgW(7),diff=cur!=null&&prev!=null?Math.round((cur-prev)*100)/100:null;
 $('compare').innerHTML=`<h2>مقارنة الوزن</h2><div class="cmp"><span>الأسبوع الحالي</span><b>${cur??'—'} كجم</b></div><div class="cmp"><span>الأسبوع السابق</span><b>${prev??'—'} كجم</b></div><p class="mute">${diff==null?'تظهر المقارنة لما يكون في أوزان بالأسبوعين':diff===0?'الوزن ثابت':`الفرق: ${diff>0?'زيادة':'نزول'} <bdi>${Math.abs(diff)}</bdi> كجم`}</p>`;
-metrics.forEach(([k,t,u,s,has])=>{if(k!==skip)$('m-'+k).value=r[k]??'';if(has)chart(k,t)});
+metrics.forEach(([k,t,u,s,has])=>{if(k!==skip)$('m-'+k).value=r[k]??'';if(has)chart(k,t)});wchart();
 if(skip!=='sets')session(label);supps(label);food(label,skip)}
 const SUP=[['d','فيتامين د','يوم السبت فقط',['أخذته'],0],['mg','المغنيسيوم','4 حبات كل يوم',['أخذت 4 حبات']],['fe','الحديد','حبة كل يوم',['أخذت الحبة']],['om','أوميغا 3','حبتين، مرتين باليوم',['المرة الأولى','المرة الثانية']],['cr','كرياتين','5 جرام كل يوم',['أخذته']]];
 let taken=load('supps',{});
