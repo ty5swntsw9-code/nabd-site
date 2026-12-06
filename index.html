@@ -84,26 +84,7 @@ input[data-num]{text-align:center}
 .remain{margin:6px 0;padding:8px 12px;border-radius:12px;background:var(--bg);font-size:1.05rem}.remain b{color:var(--gym);font-size:1.2rem}
 *{touch-action:manipulation}
 .pick{display:block;text-align:center;border:1px solid var(--main);color:var(--main);font-weight:700;border-radius:12px;padding:10px;margin-top:10px;cursor:pointer;position:relative}.pick input{position:absolute;inset:0;opacity:0;width:100%}
-#home{gap:12px}
-.hero{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;border-radius:24px 24px 28px 28px;margin:0 -8px;padding:16px 10px 44px}
-.hero .mute{color:#dbe4ff}.hero header{gap:10px}.hero header>div{flex:1;min-width:0}.hero h1{font-size:1.15rem}#home .hero .photo{width:60px;height:60px;background:#fff;border-color:#fff;color:#2456e6}
-#wk{width:auto;flex:none;background:#ffffff22;color:#fff;border-color:#ffffff55;padding:6px 8px}#wk option{color:#14213d;background:#fff}
-.hero .days{margin-top:12px}.hero .days button,.hero .days button b{color:#fff}.hero .days button{background:#ffffff14;border-color:#ffffff45}.hero .days button.now{border-color:#fff}
-.hero .days button[aria-selected=true]{background:#fff;border-color:#fff;color:#1e3a8a}.hero .days button[aria-selected=true] b{color:#1e3a8a}
-.score{display:flex;align-items:center;gap:10px;margin-top:14px}
-.hero .ring{width:122px;height:122px;font-size:1rem;background:radial-gradient(closest-side,#2349b8 80%,transparent 82%),conic-gradient(#ffd24a calc(var(--p)*1%),#ffffff35 0)}
-.ring div{text-align:center;line-height:1.3}.ring b{display:block;font-size:1.7rem}.ring span{font-size:.75rem;display:block;max-width:90px}
-#goals{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
-#goals button{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:right;color:#fff;background:#ffffff1c;border-color:#ffffff45;padding:6px 10px;line-height:1.35}
-#goals span{min-width:0}#goals b{display:block;font-size:.9rem}#goals small{display:block;font-size:.72rem;color:#dbe4ff}#goals strong{font-size:1.05rem}
-#todayText{text-align:center;margin-top:10px;font-size:.9rem;color:#dbe4ff}
-.lift{margin-top:-44px;position:relative}.lift .top{display:flex;justify-content:space-between;align-items:center}.lift .top button{padding:2px 14px;font-size:.85rem;color:var(--main);border-radius:99px}
-.wk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;margin-top:8px;line-height:1.4}.wk>div+div{border-inline-start:1px solid var(--line)}.wk span,.wk strong{display:block}.wk strong{font-size:1.25rem}.cmp{border-top:1px solid var(--line);margin-top:10px;padding-top:8px;text-align:center}
-.banner{display:flex;align-items:center;gap:12px;text-align:right;color:#fff;background:linear-gradient(120deg,#1e3a8a,#2563eb);border:0;border-radius:18px;padding:16px}
-.banner span.t{flex:1;min-width:0}.banner b{display:block;font-size:1.15rem}.banner small{display:block;color:#dbe4ff}.banner .ic{background:#ffffff22;color:#fff}
-.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.tiles .card{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:12px}.tiles b{font-size:1rem;line-height:1.4;flex:1}
-.tiles button{width:100%;color:var(--main);border-color:var(--main);font-size:.85rem;padding:5px;margin-top:4px}
+#left p{margin-top:6px}.cmp{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
 [hidden]{display:none!important}
 body{margin:0;min-height:100vh}.wrap{padding-top:calc(16px + env(safe-area-inset-top,0px))}
 body.signedout nav{display:none}
@@ -117,19 +98,16 @@ body.trainee #restBtn,body.trainee #restBtn+p,body.trainee .del,body.trainee #tr
 <body dir="ltr">
 <div class="wrap" id="app" lang="ar" dir="rtl" hidden>
 <section id="home">
-<div class="hero">
 <header>
 <label class="photo" title="أضف صورتك"><span id="avatar"></span><input type="file" id="photo" accept="image/*" aria-label="أضف صورتك"></label>
-<div><h1 id="hello"></h1><p class="mute" id="todayDate"></p></div>
-<select id="wk" aria-label="الأسبوع"></select>
+<div><h1 id="hello"></h1><p class="mute">يوم جديد وخطوة أقرب لهدفك</p><p class="mute" id="todayDate"></p></div>
 </header>
-<div class="days"><button type="button" data-day="0"></button><button type="button" data-day="1"></button><button type="button" data-day="2"></button><button type="button" data-day="3"></button><button type="button" data-day="4"></button><button type="button" data-day="5"></button><button type="button" data-day="6"></button></div>
-<div class="score"><div class="ring"><div><b id="ring"></b><span id="dayTitle"></span></div></div><div id="goals"></div></div>
-<p id="todayText"></p>
-</div>
-<div class="card lift" id="week"></div>
-<button type="button" class="banner" id="gym"></button>
-<div class="tiles" id="tiles"></div>
+<div class="card" data-cal></div>
+<div class="card total"><div class="ring" id="ring"></div><div><h2 id="dayTitle"></h2><p class="mute" id="todayText"></p></div></div>
+<div id="goals" style="display:contents"></div>
+<div class="card" id="left"></div>
+<h2>متوسط الأسبوع</h2><div class="avgs" id="avgs"></div>
+<div class="card" id="compare"></div>
 </section>
 <section id="train">
 <h1>التمرين</h1>
@@ -382,24 +360,18 @@ const due=SUP.filter(x=>x[4]===undefined||x[4]===sel),missing=[];let sa=0,sn=0;
 due.forEach(x=>{let left=0;x[3].forEach((_,j)=>{sa++;if(taken[key()]?.[x[0]+j])sn++;else left++});if(left)missing.push(x[1]+(x[3].length>1?' ('+left+')':''))});
 const kGoal=Math.round((targets.protein*4+targets.fat*9+targets.carb*4)*100)/100,ate=eaten[key()]||0,num=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
 items.push(['supp','waist','المكملات',pct(sn,sa),`${sn} من ${sa} جرعات`,'supp'],['food','weight','التغذية',kGoal?pct(ate,kGoal):0,`${num(ate)} من ${num(kGoal)} سعرة`,'food']);
+$('left').innerHTML=`<h2>المتبقي اليوم</h2><p>🔥 السعرات: <b>${ate<=kGoal?num(kGoal-ate)+' سعرة':'0 (زدت '+num(ate-kGoal)+')'}</b></p><p>💊 المكملات: <b>${missing.length?(sa-sn)+' جرعات':'خلصتها كلها ✓'}</b></p>${missing.length?`<p class="mute">${missing.join('، ')}</p>`:''}`;
 const total=Math.round(counted.reduce((a,i)=>a+i[3],0)/counted.length);
-$('ring').textContent=total+'%';$('ring').closest('.ring').style.setProperty('--p',total);
+$('ring').textContent=total+'%';$('ring').style.setProperty('--p',total);
 $('dayTitle').textContent=key()===todayKey?'إنجاز اليوم':'إنجاز '+label;
 $('todayText').textContent=total===100?'كفو! خلصت الأهداف كلها.':total?'ماشي صح، كمّل.':'ما في إنجاز مسجّل لهذا اليوم.';
-const noGym=w.p===null,kgo=ate<=kGoal?num(kGoal-ate):0;
-$('goals').innerHTML=items.map(([ic,c,t,p,d,v])=>{const sub={train:noGym?'يوم راحة':`${w.n} من ${w.all} جولة`,steps:`باقي ${num(Math.max(0,goals.steps-(r.steps||0)))} خطوة`,sleep:`${r.sleep||0} من ${goals.sleep} ساعات`,supp:`${sn} من ${sa} جرعات`,food:ate<=kGoal?`باقي ${kgo} سعرة`:`زدت ${num(ate-kGoal)} سعرة`}[ic];return `<button type="button" data-go="${v}"><span><b>${t}</b><small>${sub}</small></span><strong>${ic==='train'&&noGym?'—':p+'%'}</strong></button>`}).join('');
-const avg=k=>{const v=ds.map(d=>data[keyOf(d)]?.[k]).filter(x=>x!=null);return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length*100)/100:null};
+$('goals').innerHTML=items.map(([ic,c,t,p,d,v])=>`<button class="card item" data-go="${v}" style="--c:var(--${c})">${badge(ic,c)}<span class="t"><b>${t}</b><span class="mute">${d}</span><span class="track"><i style="width:${p}%"></i></span></span><strong>${ic==='train'&&w.p===null?'راحة':p+'%'}</strong></button>`).join('');
+all('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+$('avgs').innerHTML=[['weight','الوزن','كجم',100],['steps','الخطوات','خطوة',100],['sleep','النوم','ساعة',100]].map(([k,t,u,m])=>{const v=ds.map(d=>data[keyOf(d)]?.[k]).filter(x=>x!=null);const a=v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length*m)/m:'—';return `<div class="card">${badge(k,k)}<span class="mute">${t}</span><strong>${a}</strong><span class="mute">${u}</span></div>`}).join('');
+$('m-waist').closest('.card').hidden=sel!==0;$('waistNote').hidden=sel===0;
 const avgW=back=>{const v=ds.map(d=>data[keyOf(new Date(d.getFullYear(),d.getMonth(),d.getDate()-back))]?.weight).filter(x=>x!=null);return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length*100)/100:null};
 const cur=avgW(0),prev=avgW(7),diff=cur!=null&&prev!=null?Math.round((cur-prev)*100)/100:null;
-const n=x=>x==null?'—':num(x);
-$('week').innerHTML=`<div class="top"><b>إنجازك الأسبوعي</b><button type="button" data-go="follow">التفاصيل ‹</button></div><div class="wk"><div><strong>${n(cur)}</strong><span class="mute">معدل الوزن (كجم)</span></div><div><strong>${n(avg('sleep'))}</strong><span class="mute">معدل النوم (ساعة)</span></div><div><strong>${n(avg('steps')==null?null:Math.round(avg('steps')))}</strong><span class="mute">معدل الخطوات</span></div></div><p class="mute cmp">وزن الأسبوع السابق: <bdi>${prev??'—'}</bdi>${diff==null?'':diff===0?' كجم · ثابت':` كجم · ${diff>0?'زيادة':'نزول'} <bdi>${Math.abs(diff)}</bdi> كجم`}</p>`;
-$('gym').dataset.go='train';
-$('gym').innerHTML=`${badge('train','gym')}<span class="t"><b>تسجيل التمرين</b><small>${noGym?'اليوم ارتاح من التمرين':`تمرين يوم ${w.p+1} · الأسبوع ${week+1} · ${w.n} من ${w.all} جولة`}</small></span><span>‹</span>`;
-const weekGoal=kGoal*7,weekAte=ds.reduce((a,d)=>a+(eaten[keyOf(d)]||0),0);
-$('tiles').innerHTML=[['follow','weight','المتابعة',r.weight!=null?`وزن اليوم ${r.weight} كجم`:'سجل وزن اليوم','follow','للمتابعة'],['supp','waist','المكملات',!sa?'ما في مكملات':missing.length?'باقي: '+missing.join('، '):'خلصتها كلها ✓','supp','للمكملات'],['food','gym','سعرات اليوم',ate<=kGoal?`باقي ${kgo} سعرة`:`زدت ${num(ate-kGoal)} سعرة`,'food','للتغذية'],['food','steps','سعرات الأسبوع',weekAte<=weekGoal?`باقي ${num(weekGoal-weekAte)} سعرة`:`زدت ${num(weekAte-weekGoal)} سعرة`,'food','للتغذية']].map(([ic,c,t,v,go,l])=>`<div class="card">${badge(ic,c)}<span class="mute">${t}</span><b>${v}</b><button type="button" data-go="${go}">اذهب ${l} ‹</button></div>`).join('');
-all('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
-$('wk').value=week;
-$('m-waist').closest('.card').hidden=sel!==0;$('waistNote').hidden=sel===0;
+$('compare').innerHTML=`<h2>مقارنة الوزن</h2><div class="cmp"><span>الأسبوع الحالي</span><b>${cur??'—'} كجم</b></div><div class="cmp"><span>الأسبوع السابق</span><b>${prev??'—'} كجم</b></div><p class="mute">${diff==null?'تظهر المقارنة لما يكون في أوزان بالأسبوعين':diff===0?'الوزن ثابت':`الفرق: ${diff>0?'زيادة':'نزول'} <bdi>${Math.abs(diff)}</bdi> كجم`}</p>`;
 metrics.forEach(([k,t,u,s,has])=>{if(k!==skip)$('m-'+k).value=r[k]??'';if(has)chart(k,t)});
 if(skip!=='sets')session(label);supps(label);food(label,skip)}
 const SUP=[['d','فيتامين د','يوم السبت فقط',['أخذته'],0],['mg','المغنيسيوم','4 حبات كل يوم',['أخذت 4 حبات']],['fe','الحديد','حبة كل يوم',['أخذت الحبة']],['om','أوميغا 3','حبتين، مرتين باليوم',['المرة الأولى','المرة الثانية']],['cr','كرياتين','5 جرام كل يوم',['أخذته']]];
@@ -432,7 +404,6 @@ c.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const rows=setsOf(p,x);
 function show(v){['home','train','follow','food','supp','settings'].forEach(x=>$(x).hidden=x!==v);all('#nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));scrollTo(0,0)}
 [['home','الرئيسية'],['train','التمرين'],['follow','المتابعة'],['food','التغذية'],['supp','المكملات'],['settings','الإعدادات']].forEach(([v,t])=>{const b=document.createElement('button');b.dataset.v=v;b.innerHTML=icon(v)+t;b.onclick=()=>show(v);$('nav').append(b)});
 $('restBtn').onclick=()=>{rest=rest.includes(sel)?rest.filter(d=>d!==sel):[...rest,sel].slice(-2);save('rest',rest);draw()};
-$('wk').innerHTML=ords.map((_,i)=>`<option value="${i}">الأسبوع ${i+1}</option>`).join('');$('wk').onchange=e=>{week=+e.target.value;draw()};
 all('[data-day]').forEach(b=>b.onclick=()=>{sel=+b.dataset.day;draw()});
 all('[data-step]').forEach(b=>b.onclick=()=>{week+=+b.dataset.step;draw()});
 all('[data-m]').forEach(i=>i.oninput=()=>{const k=i.dataset.m,r=data[key()]||={};isNaN(parseFloat(i.value))?delete r[k]:r[k]=Number(i.value);save('daily',data);draw(k)});
