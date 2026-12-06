@@ -166,7 +166,7 @@ body.waiting #app,body.waiting nav,body.waiting #bar{display:none!important}#wai
 <label class="f">الجنس<select id="sex"><option>رجل</option><option>امرأة</option></select></label>
 <label class="f">العمر<input id="age" type="text" data-num inputmode="decimal" autocomplete="off"></label>
 <label class="f">الطول (سم)<input id="height" type="text" data-num inputmode="decimal" autocomplete="off"></label>
-<label class="f">الهدف<select id="goal"><option>تنشيف</option><option>بناء عضل</option><option>لياقة عامة</option></select></label>
+<label class="f">الهدف<select id="goal"><option>تنشيف</option><option>تضخيم</option><option>محافظة</option></select></label>
 <label class="f">المستوى<select id="level"><option>مبتدئ</option><option>متوسط</option><option>متقدم</option></select></label>
 <label class="f">إصابات أو ملاحظات للمدرب<textarea id="notes" rows="2"></textarea></label>
 </form></div>
@@ -390,9 +390,13 @@ const MULT=[[60,64,26],[65,69,25],[70,74,24],[75,79,23],[80,84,22],[85,89,21],[9
 const multOf=w=>{const r=MULT.find(x=>w<x[1]+1);return r?r[2]:13};
 let autoInfo=null;
 function latestWeight(){const w=+load('startW',0);return w>0?w:null}
-function applyAuto(){autoInfo=null;const r2=n=>Math.round(n*100)/100;{const w=latestWeight();if(w){const m=multOf(w),kcal=r2(w*m),p=r2(w*2),f=r2(w*.5),c=Math.max(0,r2((kcal-(p*4+f*9))/4));Object.assign(targets,{protein:p,fat:f,carb:c});autoInfo={w,m,kcal,p,f,c}}}
+function applyAuto(){autoInfo=null;const r2=n=>Math.round(n*100)/100,w=latestWeight();
+if(w){const g=$('goal').value,h=+$('height').value,a=+$('age').value;let kcal=null;
+if(g==='تنشيف')kcal=r2(w*multOf(w));
+else if(h>0&&a>0){kcal=r2(((w*10)+(h*6.25)-(a*5)+5)*1.53+(g==='تضخيم'?500:0))}
+if(kcal){const p=r2(w*2),f=r2(w*.5),c=Math.max(0,r2((kcal-(p*4+f*9))/4));Object.assign(targets,{protein:p,fat:f,carb:c});autoInfo={w,kcal,p,f,c}}}
 if(!document.body.classList.contains('trainee'))all('[data-t]').forEach(i=>i.readOnly=!!autoInfo);
-$('autoNote').textContent=autoInfo?`تلقائي: ${autoInfo.w} كجم × ${autoInfo.m} = ${autoInfo.kcal} سعرة · بروتين ${autoInfo.p} جم (الوزن × 2) · دهون ${autoInfo.f} جم (الوزن × 0.5) · والباقي كارب`:'اكتب وزنك أول يوم اشتراك من الإعدادات وتنحسب أهدافك تلقائي'}
+$('autoNote').textContent=''}
 function draw(skip){applyAuto();const ds=dates(),r=data[key()]||{},w=workout(),label=`${names[sel]} ${ds[sel].getDate()}/${ds[sel].getMonth()+1}`;
 all('.wkname').forEach(e=>e.textContent='الأسبوع '+ords[week]);
 all('[data-step]').forEach(b=>b.disabled=week+ +b.dataset.step<0||week+ +b.dataset.step>11);
@@ -524,6 +528,7 @@ $('restore').onclick=()=>{const b=backup;if(!b){$('restoreMsg').textContent='م�
 data={...b.daily,...data};taken={...b.supps,...taken};logs={...b.sets,...logs};eaten={...b.eaten,...eaten};meals={...(b.meals||{}),...meals};save('meals',meals);
 save('daily',data);save('supps',taken);save('sets',logs);save('eaten',eaten);draw();$('restoreMsg').textContent='تم استرجاع السجلات'};
 const fields=['name','sex','age','height','goal','level','notes'];
+if(prof.goal==='بناء عضل')prof.goal='تضخيم';if(prof.goal==='لياقة عامة')prof.goal='محافظة';
 fields.forEach(k=>{if(prof[k])$(k).value=prof[k]});
 $('form').onsubmit=e=>e.preventDefault();
 $('form').oninput=()=>{prof=Object.fromEntries(fields.map(k=>[k,$(k).value]));save('profile',prof);draw()};
