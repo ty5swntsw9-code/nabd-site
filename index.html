@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
 <style>
 /* layout: one calm column; every section is the same card with an icon, title, value */
-:root{color-scheme:dark;--bg:#0a0a0c;--card:#17171c;--g:radial-gradient(120% 55% at 50% -5%,#ff5a1f40 0%,transparent 60%),radial-gradient(90% 40% at 100% 100%,#e11d4830 0%,transparent 70%),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22180%22 height=%22180%22 viewBox=%220 0 180 180%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%22.055%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cg transform=%22rotate%28-30 50 50%29%22%3E%3Cpath d=%22M18 50h64M26 36v28M34 30v40M66 30v40M74 36v28%22/%3E%3C/g%3E%3Cg transform=%22rotate%2825 130 125%29%22%3E%3Cpath d=%22M98 125h64M106 111v28M114 105v40M146 105v40M154 111v28%22/%3E%3C/g%3E%3Ccircle cx=%22140%22 cy=%2238%22 r=%2216%22/%3E%3Ccircle cx=%22140%22 cy=%2238%22 r=%225%22/%3E%3Ccircle cx=%2240%22 cy=%22140%22 r=%2216%22/%3E%3Ccircle cx=%2240%22 cy=%22140%22 r=%225%22/%3E%3C/svg%3E") 0 0/180px 180px,linear-gradient(180deg,#121216,#0a0a0c);--fg:#f6f6f7;--mute:#a3a3ad;--line:#2b2b33;--main:#ff5a1f;--on:#fff;--steps:#2ee59d;--gym:#ff6a2b;--sleep:#9b8cff;--weight:#38b0ff;--waist:#ff4fa3}
+:root{color-scheme:light;--bg:#f3f4f7;--card:#ffffff;--g:radial-gradient(120% 50% at 50% -5%,#ff7a3d38 0%,transparent 62%),radial-gradient(90% 40% at 100% 100%,#38b0ff22 0%,transparent 70%),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22180%22 height=%22180%22 viewBox=%220 0 180 180%22 fill=%22none%22 stroke=%22%2314161c%22 stroke-opacity=%22.075%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cg transform=%22rotate%28-30 50 50%29%22%3E%3Cpath d=%22M18 50h64M26 36v28M34 30v40M66 30v40M74 36v28%22/%3E%3C/g%3E%3Cg transform=%22rotate%2825 130 125%29%22%3E%3Cpath d=%22M98 125h64M106 111v28M114 105v40M146 105v40M154 111v28%22/%3E%3C/g%3E%3Ccircle cx=%22140%22 cy=%2238%22 r=%2216%22/%3E%3Ccircle cx=%22140%22 cy=%2238%22 r=%225%22/%3E%3Ccircle cx=%2240%22 cy=%22140%22 r=%2216%22/%3E%3Ccircle cx=%2240%22 cy=%22140%22 r=%225%22/%3E%3C/svg%3E") 0 0/180px 180px,linear-gradient(180deg,#fafbfc,#eceef3);--fg:#161922;--mute:#5d6575;--line:#e2e5ec;--main:#f2541b;--on:#fff;--steps:#0e9f6e;--gym:#ea580c;--sleep:#7c5cf0;--weight:#1d7fe0;--waist:#d6347f}
 *{box-sizing:border-box}
 body::after{content:"";position:fixed;inset:0;z-index:-1;background:var(--g)}
 body{background:var(--bg);color:var(--fg);font:16px/1.6 Tajawal,Tahoma,sans-serif}
@@ -63,9 +63,9 @@ nav button{padding-inline:0;min-width:0;border:0;display:flex;flex-direction:col
 nav button[aria-selected=true]{color:var(--c);font-weight:800}
 nav button{color:var(--c);gap:2px}nav button svg.i{box-sizing:content-box;width:22px;height:22px;padding:5px 13px;border-radius:14px;background:color-mix(in srgb,var(--c) 20%,transparent);transition:background .2s,color .2s}
 nav button[aria-selected=true] svg.i{background:var(--c);color:#fff;box-shadow:0 4px 14px color-mix(in srgb,var(--c) 55%,transparent)}
-nav button[data-v=home]{--c:#ff6a2b}nav button[data-v=train]{--c:#ff3b5c}nav button[data-v=follow]{--c:#38b0ff}nav button[data-v=food]{--c:#2ee59d}nav button[data-v=supp]{--c:#b36bff}nav button[data-v=settings]{--c:#ffc21f}
-nav{background:#101014f2;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid #ffffff14}
-h1,h2{font-weight:800;letter-spacing:.2px}.card{box-shadow:0 2px 14px #0006}
+nav button[data-v=home]{--c:#f2541b}nav button[data-v=train]{--c:#e11d48}nav button[data-v=follow]{--c:#1d7fe0}nav button[data-v=food]{--c:#0e9f6e}nav button[data-v=supp]{--c:#8b46e8}nav button[data-v=settings]{--c:#d99100}
+nav{background:#fffffff0;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid #0000000f;box-shadow:0 -6px 22px #0000000d}
+h1,h2{font-weight:800;letter-spacing:.2px}.card{box-shadow:0 3px 14px #1a213a14}
 .days button.rest{border-style:dashed}.days small{display:block;font-size:.65rem;min-height:1.1em}
 .exc h2{font-size:1.05rem}.tag{display:inline-block;padding:0 10px;border-radius:99px;font-size:.8rem;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
 .set{display:grid;grid-template-columns:62px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;margin-top:8px}.set.hd{color:var(--mute);font-size:.85rem}
@@ -298,7 +298,7 @@ el('signup').onclick=()=>auth(true);
 </script>
 
 <div id="splash" dir="rtl" aria-hidden="true"><div><div class="sp-ic">💪</div><p>حياكم الله في</p><h1 dir="ltr">Team sadeq</h1></div></div>
-<style>#splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(100% 60% at 50% 0,#ff5a1f55,transparent 70%),#0a0a0c;color:#fff;pointer-events:none;transition:opacity .5s}#splash.out{opacity:0}#splash .sp-ic{font-size:3.5rem;animation:sp 1.2s ease-in-out infinite alternate}#splash p{margin:10px 0 4px;font-size:1.2rem;color:#dbe4ff}#splash h1{font-size:1.9rem;font-weight:800;letter-spacing:.3px}@keyframes sp{to{transform:scale(1.15)}}</style>
+<style>#splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;text-align:center;padding:24px;background:linear-gradient(135deg,#ff5a1f,#d4153f);color:#fff;pointer-events:none;transition:opacity .5s}#splash.out{opacity:0}#splash .sp-ic{font-size:3.5rem;animation:sp 1.2s ease-in-out infinite alternate}#splash p{margin:10px 0 4px;font-size:1.2rem;color:#dbe4ff}#splash h1{font-size:1.9rem;font-weight:800;letter-spacing:.3px}@keyframes sp{to{transform:scale(1.15)}}</style>
 <script>
 function startApp(){
 const $=id=>document.getElementById(id),all=q=>document.querySelectorAll(q);
