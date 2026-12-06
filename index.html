@@ -4,16 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="نبض المدرب">
+<meta name="apple-mobile-web-app-title" content="Team sadeq">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.json">
-<title>نبض المدرب</title>
+<title>Team sadeq</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
 <style>
 /* layout: one calm column; every section is the same card with an icon, title, value */
-:root{--bg:#e9e4ff;--card:#fbfaff;--g:linear-gradient(160deg,#d9ceff 0%,#cfe6ff 35%,#c9f2e4 68%,#ffe0cc 100%);--fg:#14213d;--mute:#66728a;--line:#e4e9f0;--main:#2456e6;--on:#fff;--steps:#0b8f6a;--gym:#d9480f;--sleep:#6741d9;--weight:#2456e6;--waist:#b02a6b}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141033;--card:#1e1a42;--g:linear-gradient(160deg,#241552 0%,#102a4e 35%,#0d3536 68%,#3a1d33 100%);--fg:#eef2f8;--mute:#97a3b8;--line:#283143;--main:#7aa0ff;--on:#08122e;--steps:#3ecfa5;--gym:#ff8a5c;--sleep:#a58bff;--weight:#7aa0ff;--waist:#f27fb5;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#141033;--card:#1e1a42;--g:linear-gradient(160deg,#241552 0%,#102a4e 35%,#0d3536 68%,#3a1d33 100%);--fg:#eef2f8;--mute:#97a3b8;--line:#283143;--main:#7aa0ff;--on:#08122e;--steps:#3ecfa5;--gym:#ff8a5c;--sleep:#a58bff;--weight:#7aa0ff;--waist:#f27fb5;color-scheme:dark}
+:root{color-scheme:dark;--bg:#0a0a0c;--card:#17171c;--g:radial-gradient(120% 55% at 50% -5%,#ff5a1f40 0%,transparent 60%),radial-gradient(90% 40% at 100% 100%,#e11d4830 0%,transparent 70%),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22180%22 height=%22180%22 viewBox=%220 0 180 180%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%22.055%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cg transform=%22rotate%28-30 50 50%29%22%3E%3Cpath d=%22M18 50h64M26 36v28M34 30v40M66 30v40M74 36v28%22/%3E%3C/g%3E%3Cg transform=%22rotate%2825 130 125%29%22%3E%3Cpath d=%22M98 125h64M106 111v28M114 105v40M146 105v40M154 111v28%22/%3E%3C/g%3E%3Ccircle cx=%22140%22 cy=%2238%22 r=%2216%22/%3E%3Ccircle cx=%22140%22 cy=%2238%22 r=%225%22/%3E%3Ccircle cx=%2240%22 cy=%22140%22 r=%2216%22/%3E%3Ccircle cx=%2240%22 cy=%22140%22 r=%225%22/%3E%3C/svg%3E") 0 0/180px 180px,linear-gradient(180deg,#121216,#0a0a0c);--fg:#f6f6f7;--mute:#a3a3ad;--line:#2b2b33;--main:#ff5a1f;--on:#fff;--steps:#2ee59d;--gym:#ff6a2b;--sleep:#9b8cff;--weight:#38b0ff;--waist:#ff4fa3}
 *{box-sizing:border-box}
 body::after{content:"";position:fixed;inset:0;z-index:-1;background:var(--g)}
 body{background:var(--bg);color:var(--fg);font:16px/1.6 Tajawal,Tahoma,sans-serif}
@@ -25,8 +23,8 @@ button,input,select,textarea{font:inherit;color:var(--fg);border:1px solid var(-
 button{cursor:pointer;padding:8px}
 input,select,textarea{width:100%;padding:9px 12px;background:var(--bg)}
 :focus-visible{outline:3px solid var(--main);outline-offset:2px}
-.total.card{background:linear-gradient(120deg,#4527c9,#1769c9);color:#fff;border:0}.total .mute{color:#e3e6ff}
-.total .ring{background:radial-gradient(closest-side,#2f3bb0 76%,transparent 78%),conic-gradient(#ffd24a calc(var(--p)*1%),#ffffff45 0)}
+.total.card{background:linear-gradient(120deg,#ff5a1f,#d4153f);color:#fff;border:0;box-shadow:0 8px 28px #ff5a1f40}.total .mute{color:#ffe7dc}
+.total .ring{background:radial-gradient(closest-side,#5a0f1c 76%,transparent 78%),conic-gradient(#ffe14a calc(var(--p)*1%),#ffffff45 0)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;min-width:0}
 .mute{color:var(--mute);font-size:.9rem}
 svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -62,7 +60,12 @@ label.f{display:block;color:var(--mute);font-size:.9rem;margin-top:10px}
 summary{cursor:pointer;font-weight:700}
 nav{position:fixed;inset:auto 0 0;z-index:5;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));direction:rtl;background:var(--card);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
 nav button{padding-inline:0;min-width:0;border:0;display:flex;flex-direction:column;align-items:center;font-size:.8rem;color:var(--mute)}
-nav button[aria-selected=true]{color:var(--main);font-weight:800}
+nav button[aria-selected=true]{color:var(--c);font-weight:800}
+nav button{color:var(--c);gap:2px}nav button svg.i{box-sizing:content-box;width:22px;height:22px;padding:5px 13px;border-radius:14px;background:color-mix(in srgb,var(--c) 20%,transparent);transition:background .2s,color .2s}
+nav button[aria-selected=true] svg.i{background:var(--c);color:#fff;box-shadow:0 4px 14px color-mix(in srgb,var(--c) 55%,transparent)}
+nav button[data-v=home]{--c:#ff6a2b}nav button[data-v=train]{--c:#ff3b5c}nav button[data-v=follow]{--c:#38b0ff}nav button[data-v=food]{--c:#2ee59d}nav button[data-v=supp]{--c:#b36bff}nav button[data-v=settings]{--c:#ffc21f}
+nav{background:#101014f2;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid #ffffff14}
+h1,h2{font-weight:800;letter-spacing:.2px}.card{box-shadow:0 2px 14px #0006}
 .days button.rest{border-style:dashed}.days small{display:block;font-size:.65rem;min-height:1.1em}
 .exc h2{font-size:1.05rem}.tag{display:inline-block;padding:0 10px;border-radius:99px;font-size:.8rem;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
 .set{display:grid;grid-template-columns:62px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;margin-top:8px}.set.hd{color:var(--mute);font-size:.85rem}
@@ -158,7 +161,7 @@ body.waiting #app,body.waiting nav,body.waiting #bar{display:none!important}#wai
 <div class="card"><h2>الأهداف والمظهر</h2>
 <label class="f">هدف الخطوات اليومي<input id="gSteps" type="text" data-num inputmode="decimal" autocomplete="off" min="1000"></label>
 <label class="f">هدف ساعات النوم<input id="gSleep" type="text" data-num inputmode="decimal" autocomplete="off" min="4" max="12" step="0.5"></label>
-<label class="f">المظهر<select id="theme"><option value="">حسب الجهاز</option><option value="light">فاتح</option><option value="dark">داكن</option></select></label></div>
+</div>
 <button id="wipe">مسح كل السجلات اليومية</button>
 <button id="restore">استرجاع آخر سجلات ممسوحة</button>
 <p class="mute" id="restoreMsg" aria-live="polite"></p>
@@ -168,7 +171,7 @@ body.waiting #app,body.waiting nav,body.waiting #bar{display:none!important}#wai
 <nav id="nav" hidden></nav>
 <div id="auth" class="wrap" dir="rtl" hidden>
 <form class="card" id="authForm" style="margin-top:32px">
-<h1>نبض المدرب</h1><p class="mute">سجّل دخولك أو أنشئ حساب جديد</p>
+<h1>Team sadeq</h1><p class="mute">سجّل دخولك أو أنشئ حساب جديد</p>
 <label class="f">الإيميل<input id="aEmail" type="email" required autocomplete="email" dir="ltr"></label>
 <label class="f">كلمة المرور (6 خانات أو أكثر)<input id="aPass" type="password" required minlength="6" autocomplete="current-password" dir="ltr"></label>
 <label class="ex"><input type="checkbox" id="aOk">أوافق أن المدرب يطّلع على بياناتي، ومنها الصحية، للمتابعة (مطلوب للحساب الجديد)</label>
@@ -294,8 +297,8 @@ el('authForm').onsubmit=e=>{e.preventDefault();auth(false)};
 el('signup').onclick=()=>auth(true);
 </script>
 
-<div id="splash" dir="rtl" aria-hidden="true"><div><div class="sp-ic">💪</div><p>حياكم الله في</p><h1 dir="ltr">team sadeq boushehre</h1></div></div>
-<style>#splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;text-align:center;padding:24px;background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;pointer-events:none;transition:opacity .5s}#splash.out{opacity:0}#splash .sp-ic{font-size:3.5rem;animation:sp 1.2s ease-in-out infinite alternate}#splash p{margin:10px 0 4px;font-size:1.2rem;color:#dbe4ff}#splash h1{font-size:1.9rem;font-weight:800;letter-spacing:.3px}@keyframes sp{to{transform:scale(1.15)}}</style>
+<div id="splash" dir="rtl" aria-hidden="true"><div><div class="sp-ic">💪</div><p>حياكم الله في</p><h1 dir="ltr">Team sadeq</h1></div></div>
+<style>#splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(100% 60% at 50% 0,#ff5a1f55,transparent 70%),#0a0a0c;color:#fff;pointer-events:none;transition:opacity .5s}#splash.out{opacity:0}#splash .sp-ic{font-size:3.5rem;animation:sp 1.2s ease-in-out infinite alternate}#splash p{margin:10px 0 4px;font-size:1.2rem;color:#dbe4ff}#splash h1{font-size:1.9rem;font-weight:800;letter-spacing:.3px}@keyframes sp{to{transform:scale(1.15)}}</style>
 <script>
 function startApp(){
 const $=id=>document.getElementById(id),all=q=>document.querySelectorAll(q);
@@ -449,8 +452,6 @@ $('avatar').style.cssText=photo?'display:block;width:100%;height:100%':''}
 avatar();
 $('photo').onchange=$('photo2').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),r=Math.min(1,700/Math.max(im.width,im.height));c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);photo=c.toDataURL('image/jpeg',.85);save('photo',photo);crop={px:50,py:25,pz:1};save('crop',crop);['px','py','pz'].forEach(k=>$(k).value=crop[k]);avatar()};im.src=rd.result};rd.readAsDataURL(f)};
 [['gSteps','steps'],['gSleep','sleep']].forEach(([id,k])=>{$(id).value=goals[k];$(id).oninput=e=>{const x=+e.target.value;if(x>0){goals[k]=x;save('goals',goals);draw()}}});
-function theme(v){v?document.documentElement.dataset.theme=v:delete document.documentElement.dataset.theme}
-$('theme').value=load('theme','');theme($('theme').value);$('theme').onchange=e=>{theme(e.target.value);save('theme',e.target.value)};
 let armed=false;$('wipe').onclick=e=>{if(!armed){armed=true;e.target.textContent='اضغط مرة ثانية للتأكيد';return}armed=false;const old={daily:data,supps:taken,sets:logs,eaten};if(Object.values(old).some(o=>Object.keys(o).length)){backup=old;save('backup',old)}$('restoreMsg').textContent='';data={};save('daily',data);taken={};save('supps',taken);logs={};save('sets',logs);eaten={};save('eaten',eaten);draw();e.target.textContent='مسح كل السجلات اليومية'};
 $('share').onclick=()=>{const url=location.origin+'/',btn=$('share');
 const done=()=>{btn.textContent='✓ انتسخ الرابط';$('shareMsg').textContent='الصقه بالواتساب وأرسله';$('shareUrl').textContent=url;setTimeout(()=>btn.textContent='🔗 نشر الرابط',2500)};
