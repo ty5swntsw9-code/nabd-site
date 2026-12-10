@@ -342,7 +342,7 @@ let data=load('daily',{}),goals=load('goals',{steps:10000,sleep:8}),prof=load('p
 const P=(t,l)=>l.map(([n,s])=>({n,t,s}));
 const plan=[
 [...P('صدر',[['صدر عالي',3],['صدر فراشة',2]]),...P('ظهر',[['ظهر أفقي واسع',2]]),...P('أكتاف',[['أكتاف جانبي واقف',3],['أكتاف أمامي',2],['أكتاف خلفي كيبل',2]]),...P('مثلثات',[['مثلثات',2]]),...P('رجل',[['ريول أمامي',3]]),...P('معدة',[['معدة',3]])],
-[...P('ظهر',[['ظهر عالي ضيق',3],['ظهر مستوي ضيق',2]]),...P('أكتاف',[['أكتاف جانبي واقف جهاز',3],['أكتاف خلفي فراشة',2]]),...P('تراي',[['تراي',2],['تراي ورا الراس',3]]),...P('رجل',[['ريول خلفي',2]]),...P('مؤخرة',[['مؤخرة',3]]),...P('بطات',[['بطات قاعد',3]])],
+[...P('ظهر',[['ظهر عالي ضيق',3],['ظهر مستوي ضيق',2]]),...P('أكتاف',[['أكتاف جانبي واقف جهاز',3],['أكتاف خلفي فراشة',2]]),...P('تراي',[['تراي حبل',3],['تراي حبل ورا الراس',2]]),...P('رجل',[['ريول خلفي',2]]),...P('مؤخرة',[['مؤخرة',3]]),...P('بطات',[['بطات قاعد',3]])],
 [...P('رجل',[['هاك سكوات',2],['ريول خلفي عزل',2]]),...P('صدر',[['صدر مستوي',2],['صدر فراشة',3]]),...P('باي',[['باي إيدي ورا',2],['باي مطرقة',3]]),...P('مثلثات',[['مثلثات',2]]),...P('بطات',[['بطات ريولي جدام',3]])],
 [...P('ظهر',[['ظهر عالي',3],['ظهر مستوي تي بار',3]]),...P('أكتاف',[['أكتاف خلفي فراشة',2],['أكتاف أمامي',2]]),...P('تراي',[['تراي',2],['تراي ورا الراس',3]]),...P('مؤخرة',[['مؤخرة',3]]),...P('بطات',[['بطات واقف',3]])],
 [...P('صدر',[['صدر عالي',2],['صدر مستوي',3]]),...P('ظهر',[['ظهر عالي واسع',2]]),...P('أكتاف',[['أكتاف جانبي قاعد',3]]),...P('باي',[['باي كيبل واقف',3],['باي إيدي جدام',2]]),...P('رجل',[['ريول أمامي سكوات',3],['ريول خلفي',3]]),...P('معدة',[['معدة',3]])]];
@@ -353,9 +353,10 @@ supps:[{n:'فيتامين د',dose:'يوم السبت فقط',times:1,sat:true},
 if(program!==undefined){const p=program||normalize({});rest=p.rest;gone=[];goals=p.goals;plan.splice(0,plan.length,...p.days)}
 const planOf=i=>rest.includes(i)?null:names.map((_,d)=>d).filter(d=>!rest.includes(d)).indexOf(i);
 const toDate=k=>{const[y,m,d]=k.split('-');return new Date(y,m-1,d)};
+const ALIAS={'تراي حبل':'تراي','تراي حبل ورا الراس':'تراي ورا الراس'},canon=n=>ALIAS[n]||n;
 function lastOf(name){const before=dates()[sel];let best=null;
 for(const[k,day]of Object.entries(logs)){const d=toDate(k);if(d>=before||(best&&d<=best.d))continue;
-for(const[id,rows]of Object.entries(day)){const[p,x]=id.split('-');if((rows[0]?.n||plan[p]?.[x]?.n)===name&&rows.some(r=>r.kg!==''))best={d,rows}}}
+for(const[id,rows]of Object.entries(day)){const[p,x]=id.split('-');if(canon(rows[0]?.n||plan[p]?.[x]?.n)===canon(name)&&rows.some(r=>r.kg!==''))best={d,rows}}}
 return best}
 const setsOf=(p,x)=>{const saved=logs[key()]?.[p+'-'+x];if(saved&&(!saved[0]?.n||saved[0].n===plan[p][x].n))return saved;const l=lastOf(plan[p][x].n),filled=l?l.rows.filter(r=>r.kg!==''):[];
 return Array.from({length:plan[p][x].s},(_,j)=>({kg:l?(l.rows[j]?.kg||filled.at(-1).kg):'',reps:''}))};
